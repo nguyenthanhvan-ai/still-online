@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a hushed, nostalgic personal poster-site
+   IDEA   an old blue desktop left open by the sea: every topic is a program window, the seaside photo is the wallpaper
+   PICTURE the boy by the sea, full-bleed and fixed behind everything; windows scroll over him on the left so he stays in view
+   COLOUR blue-screen blue #0a1890 leads, XP title-bar blue and sky/paper support, one cyan signal light
+   TYPE   Lato (lowercase poster lettering, window chrome) + VT323 (terminal and error text)
+   LAYOUT laptop: title in the top-left sky, dial-up dialog over the water, windows stacked in the left 58%; phone: photo full screen, title on a scrim at the foot, windows full width */
+:root{color-scheme:dark;--deep:#0a1890;--night:#06104f;--xp:#1c4ee0;--xp2:#0b2bb5;--sky:#cfe9ff;--paper:#f2f7ff;--ink:#0a1450;--soft:#41507f;--cyan:#62f0ff;--line:#8fa6cf}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep);scroll-padding-top:20px}
+html.lock{overflow:hidden}
+body{margin:0;color:var(--ink);font:17px/1.55 Lato,"Trebuchet MS",Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%;display:block}
+h1,h2{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.bg{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:0}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:66% 36%}
+.bg2{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:0;opacity:0;transition:opacity .6s}
+body.rain .bg2{opacity:1}
+.bg2 img{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.tint{position:fixed;inset:0;z-index:1;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,18,120,.8) 0,rgba(8,18,120,.55) 48%,rgba(8,18,120,.06) 78%)}
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(4,10,60,.09) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 60% 45%,transparent 55%,rgba(4,10,60,.35))}
+main{position:relative;z-index:3}
+@media (max-width:900px){.bg img{object-position:62% 30%}.tint{background:rgba(8,18,120,.55)}}
+@media (min-width:901px){.bg{right:-20vw}.bg img{object-position:60% 15%}}
+</style>
+<div class="bg"><img src="img/sea.jpg" width="2048" height="1460" alt="A boy with headphones looks back over his shoulder at a bright, glittering sea"></div>
+<div class="bg2"><img src="img/rain.jpg" width="1280" height="720" decoding="async" alt="A blue-haired boy in the rain, smiling through a wet window with one hand raised"></div>
+<div class="tint"></div>
+<div class="scan"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pole" viewBox="0 0 16 16"><path d="M8 1v14M3 4h10M4 7h8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M0 12 16 3" stroke="currentColor" stroke-width=".8" opacity=".7"/></symbol>
+  <symbol id="i-stairs" viewBox="0 0 16 16"><path d="M1 15V12h4V9h4V6h4V2" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="11" y="1" width="4" height="6" fill="currentColor" opacity=".8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M1.5 4 8 9l6.5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+  <symbol id="i-err" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M10.5 1.5a6.5 6.5 0 1 0 4 10.5A5.5 5.5 0 0 1 10.5 1.5z" fill="currentColor"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2" fill="currentColor"/><path d="M8 3.5a4.5 4.5 0 0 1 4.5 4.5" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 16 16"><path d="M1 10c2-3 4-3 6 0s4 3 6 0 2-2 2-2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M1 6c2-3 4-3 6 0s4 3 6 0" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".6"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 16 16"><path d="M4.5 9.5a3 3 0 0 1 .4-6 4 4 0 0 1 7.4 1.2A2.4 2.4 0 0 1 12 9.5z" fill="currentColor"/><path d="M5 11.5l-1 3M8.5 11.5l-1 3M12 11.5l-1 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 16 16"><rect x="1" y="2" width="8" height="6" rx="1" fill="currentColor" opacity=".6"/><rect x="7" y="7" width="8" height="6" rx="1" fill="currentColor"/></symbol>
+</svg>
+
+<main>
+<style>
+.hero{min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px);background:linear-gradient(0deg,rgba(6,16,79,.94) 0,rgba(6,16,79,.8) 36%,rgba(6,16,79,0) 66%)}
+.hero h1{font-weight:900;font-size:clamp(50px,14vw,96px);color:#fff;letter-spacing:-.04em;white-space:nowrap}
+.hero .sub{margin-top:12px;max-width:34ch;font-size:17px;color:#e6eeff;font-weight:700}
+.hero h1 .cur{display:inline-block;width:.42em;height:.09em;margin-left:.08em;background:currentColor;vertical-align:.02em}
+.dlg{width:min(400px,100%)}
+.dlg .body{display:grid;gap:14px}
+.dial{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.dial b{font-size:17px}
+.dial p{min-height:3.1em;font-size:16px;color:var(--soft)}
+.meter{height:20px;border:2px solid var(--line);border-radius:3px;background:#fff;padding:2px}
+.meter i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,#2f6bff 0 9px,transparent 9px 12px);transition:width .7s steps(6)}
+.btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn{font:700 16px Lato,Tahoma,sans-serif;min-height:44px;min-width:104px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #2a3f88;border-radius:4px;background:linear-gradient(#fff,#dfe7f5);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:linear-gradient(#fff,#cfe0ff)}
+.btn.pri{box-shadow:inset 0 0 0 2px #6fa0ff}
+.btn:focus-visible,.min:focus-visible,.shot:focus-visible,.task a:focus-visible,.lb button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (min-width:1100px){
+  .hero{justify-content:space-between;gap:32px;background:none}
+  .hero h1{color:var(--deep);font-size:clamp(64px,6.4vw,112px);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .hero .sub{margin-top:16px;max-width:30ch;font-size:18px;color:var(--ink)}
+}
+@media (min-width:1100px){
+  body.rain .hero{background:linear-gradient(90deg,rgba(6,16,79,.78) 0,rgba(6,16,79,.45) 42%,rgba(6,16,79,0) 66%)}
+  body.rain .hero h1{color:#fff;text-shadow:none}
+  body.rain .hero .sub{color:#e6eeff}
+}
+@media (max-width:600px){
+  .hero .sub{font-size:16px}
+  .dlg .body{gap:10px;padding:12px 14px}
+  .dial{grid-template-columns:minmax(0,1fr)}
+  .dial svg,.dial b{display:none}
+  .dial p{min-height:0;font-size:15px}
+}
+</style>
+<header class="hero">
+  <div>
+    <h1>still online.<span class="cur" aria-hidden="true"></span></h1>
+    <p class="sub">Wires, error screens, old messages, stairs in the clouds, and the sea.</p>
+  </div>
+  <div class="win dlg" role="group" aria-labelledby="dial-t">
+    <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><span>Dial-up connection</span></div>
+    <div class="body">
+      <div class="dial">
+        <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#3b8cf0"/><path d="M8 16c6 2 8 8 4 12s2 9 8 10M26 5c-2 6 4 8 8 6s8 2 6 8" stroke="#3fbf5c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="22" cy="22" r="18" fill="none" stroke="#0b2bb5" stroke-width="2"/><rect x="30" y="30" width="20" height="14" rx="2" fill="#e8eef8" stroke="#0b2bb5" stroke-width="2"/><rect x="33" y="33" width="14" height="8" fill="#62f0ff"/><path d="M36 47h8" stroke="#0b2bb5" stroke-width="3"/></svg>
+        <div><b id="dial-t">Connect to the shore</b><p id="dial-status" aria-live="polite">Connected at 56.6 Kbps. Welcome back.</p></div>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="dial-bar"></i></div>
+      <div class="btns"><button class="btn" id="redial" type="button">Redial</button><a class="btn pri" href="#wires">Enter</a></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.win{background:var(--paper);border:3px solid var(--xp2);border-radius:9px 9px 3px 3px;box-shadow:8px 8px 0 rgba(3,8,50,.45);overflow:hidden}
+.desk .win{width:min(780px,52vw);margin:16vh 0 0 max(5vw,16px)}
+.desk .win:first-child{margin-top:8vh}
+.bar{display:flex;align-items:center;gap:10px;min-height:42px;padding:4px 6px 4px 12px;color:#fff;font-weight:700;font-size:16px;text-shadow:1px 1px 0 #061060;background:linear-gradient(180deg,#4a86ff 0,#1c4ee0 14%,#0b2bb5 62%,#0a239c 100%)}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:18px;height:18px;flex:none;color:#fff}
+.min{position:relative;flex:none;width:44px;height:32px;border:2px solid #fff;border-radius:4px;background:linear-gradient(#4f8cff,#1f55e8);color:#fff;font:900 18px/1 Lato,sans-serif;cursor:pointer;padding:0}
+.min::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:3px;background:#fff}
+.min[aria-expanded=false]::before{top:7px;bottom:7px;height:auto;background:none;border:2px solid #fff;border-top-width:4px}
+.body{padding:22px 24px}
+.shut .body,.shut .status{display:none}
+.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 14px;font-size:14px;background:#dfe8f7;color:var(--soft);border-top:1px solid #b9c8e4}
+.win h2{font-weight:900;font-size:clamp(32px,4vw,46px)}
+.win .lead{margin-top:10px;max-width:58ch}
+.row{display:grid;gap:12px;align-items:start;margin-top:20px}
+.shot{display:block;width:100%;padding:0;border:2px solid #23336e;background:#000;cursor:zoom-in;line-height:0}
+.shot img{width:100%;height:auto}
+.term{margin-top:16px;font:22px/1.25 VT323,ui-monospace,monospace;color:var(--xp2)}
+@media (max-width:900px){.desk .win{width:auto;margin:12vh max(4vw,12px) 0}.desk .win:first-child{margin-top:6vh}}
+@media (max-width:600px){.body{padding:16px}.row{gap:8px;margin-top:16px}.bar span{font-size:15px}}
+</style>
+<div class="desk">
+
+<section class="win" id="wires" aria-labelledby="wires-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-pole"/></svg><span>wires.exe</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body">
+    <h2 id="wires-h">Wires</h2>
+    <p class="lead">Look up anywhere in the city and the sky is ruled like notebook paper. Somebody is always on the line, humming just under the static.</p>
+    <div class="term">&gt; trace shoreline.node … 14 hops<br>&gt; line 03: interference, steady<br>&gt; voice on the wire: unconfirmed</div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <button class="shot" type="button"><img src="img/network-ghost.jpg" width="736" height="1308" loading="lazy" alt="network ghost. poster: power poles and tangled wires against a pale blue sky, with terminal text about a voice in the static"></button>
+      <button class="shot" type="button"><img src="img/dystopia.jpg" width="736" height="1308" loading="lazy" alt="The dystopia poster: a tower of speakers and cables rising over a graffiti-covered street"></button>
+    </div>
+  </div>
+  <div class="status"><span>2 objects</span><span>node 03</span></div>
+</section>
+
+<section class="win" id="upstairs" aria-labelledby="up-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-stairs"/></svg><span>upstairs.scr</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body" style="background:linear-gradient(180deg,#bfe0ff,#f4fbff 60%)">
+    <h2 id="up-h">Upstairs</h2>
+    <p class="lead">Stairs that start in the grass and end in a cloud. A door with nothing behind it. The place you only reach in the last minute before waking up.</p>
+    <div class="row" style="grid-template-columns:1fr">
+      <button class="shot" type="button"><img src="img/door-in-the-sky.jpg" width="1164" height="800" loading="lazy" alt="A white staircase climbing through a blue sky to a black door"></button>
+    </div>
+    <div class="row" style="grid-template-columns:1.095fr 1fr;margin-top:12px">
+      <button class="shot" type="button"><img src="img/cloud-stairs.jpg" width="935" height="854" loading="lazy" alt="Endless white staircases and arched windows floating among clouds"></button>
+      <button class="shot" type="button"><img src="img/maybe-one-day.jpg" width="320" height="320" loading="lazy" alt="A dirt path over a green hill toward a cloud with a doorway, captioned: maybe one day they will understand, just not today"></button>
+    </div>
+  </div>
+  <div class="status"><span>3 objects</span><span>screensaver</span></div>
+</section>
+
+<style>
+.mail{display:grid;grid-template-columns:.75fr 1fr;gap:12px;margin-top:20px;align-items:start}
+.msg{border:2px solid #23336e;background:#fff}
+.msg .hd{padding:8px 10px;background:#dbe9ff;border-bottom:2px solid #23336e;font-size:14px;line-height:1.35}
+.msg .hd b{display:block;font-size:15px;color:var(--ink)}
+.msg .hd span{color:var(--soft)}
+.msg .shot{border:0}
+.msg .new{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--xp);margin-right:6px;vertical-align:1px}
+@media (max-width:600px){.mail{grid-template-columns:1fr}}
+</style>
+<section class="win" id="inbox" aria-labelledby="in-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Messages · 2 unread</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body">
+    <h2 id="in-h">Inbox</h2>
+    <p class="lead">Two messages that arrived late and never really left.</p>
+    <div class="mail">
+      <article class="msg">
+        <div class="hd"><b><i class="new"></i>we wouldn’t recognise each other</b><span>from: me, 2022 · 4:12 AM</span></div>
+        <button class="shot" type="button"><img src="img/pager.jpg" width="736" height="981" loading="lazy" alt="A glowing blue pager screen: I think if 2022 and 2026 me sat in a room together, they wouldn't believe each other."></button>
+      </article>
+      <article class="msg">
+        <div class="hd"><b><i class="new"></i>wanna be friends?</b><span>from: corona · 11:58 PM</span></div>
+        <button class="shot" type="button"><img src="img/wanna-be-friends.jpg" width="728" height="728" loading="lazy" alt="A handheld chat screen with a hand-drawn note: wanna be friends?"></button>
+      </article>
+    </div>
+  </div>
+  <div class="status"><span>2 messages</span><span>received while offline</span></div>
+</section>
+
+<style>
+.bsod{background:var(--deep);color:#fff}
+.bsod h2{color:#fff}
+.bsod .term{color:#fff;font-size:23px}
+.bsod .term span{display:inline-block;background:#c8d2ff;color:var(--deep);padding:0 6px}
+.bsod .shot{border-color:#c8d2ff}
+.dark-status{background:var(--night);color:#a9b8ff;border-top-color:#1c2a8a}
+</style>
+<section class="win" id="error" aria-labelledby="err-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-err"/></svg><span>error.log</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body bsod">
+    <h2 id="err-h">Error</h2>
+    <p class="term">A problem has been detected and your summer has been shut down to prevent damage to your memories.<br><br><span>SUMMER_NOT_LESS_OR_EQUAL</span><br><br>If this is the first time you've seen this screen, go outside. If it appears again, stay online and wait for the tide.<br><br>*** STOP: 0x0000413X (0x00002022, 0x00002026)</p>
+    <div class="row" style="grid-template-columns:.5627fr 1fr">
+      <button class="shot" type="button"><img src="img/error-silhouette.jpg" width="736" height="1308" loading="lazy" alt="A woman's silhouette filled with blue-screen error text, standing in a pale hallway"></button>
+      <button class="shot" type="button"><img src="img/collage.jpg" width="1200" height="1200" loading="lazy" alt="A grid of nine blue screens: an error code, a connection wizard, Paint, clouds, a checkerboard floor and a dial-up window"></button>
+    </div>
+  </div>
+  <div class="status dark-status"><span>2 objects</span><span>fatal exception at 0x413X</span></div>
+</section>
+
+<style>
+.nite{background:#05060f;color:#dfe6ff}
+.nite h2{color:#fff}
+.nite .lead{color:#b9c4ea}
+.nite .shot{border-color:#2b3360}
+.nite .warn{margin-top:14px;font:22px/1.25 VT323,ui-monospace,monospace;color:#62f0ff}
+</style>
+<section class="win" id="night" aria-labelledby="night-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>night.txt · read only</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body nite">
+    <h2 id="night-h">Night</h2>
+    <p class="lead">After midnight the city turns blue. A flyer promises music until ten in the morning, and somewhere above the noise, paper doves are still learning to fly.</p>
+    <p class="warn">&gt; now playing: 23:59 → 10:00<br>&gt; status: still awake</p>
+    <div class="row" style="grid-template-columns:.7067fr .5625fr">
+      <button class="shot" type="button"><img src="img/night-flyer.jpg" width="947" height="1340" loading="lazy" alt="A blue and grey techno club flyer for a night at //:about blank in Berlin, 23:59 to 10:00, with DJ names set in pixel and outline lettering"></button>
+      <button class="shot" type="button"><img src="img/paper-doves.jpg" width="900" height="1600" loading="lazy" alt="A blue collage of reaching hands, white doves, an angel statue, Atlas holding a globe and a swirling painted sea, with typed lines about enduring and becoming yourself"></button>
+    </div>
+  </div>
+  <div class="status dark-status"><span>2 objects</span><span>lights off</span></div>
+</section>
+
+<style>
+.player{background:linear-gradient(180deg,var(--deep),var(--night));color:#fff}
+.player h2{color:#fff}
+.player .lead{color:#c9d4ff}
+.player .shot{border-color:#5d78d8}
+.np{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:2px solid #3d5bd0;border-radius:4px;background:rgba(4,10,60,.6)}
+.np b{font-size:15px}
+.np small{display:block;font-size:14px;color:#a9b8ff}
+.np .track{height:8px;border-radius:4px;background:#1a2b88;overflow:hidden}
+.np .track i{display:block;height:100%;width:65%;background:var(--cyan)}
+.np time{font:20px VT323,ui-monospace,monospace;white-space:nowrap;color:var(--cyan)}
+@media (max-width:600px){.np{grid-template-columns:minmax(0,1fr) auto}.np .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="win" id="memory" aria-labelledby="mem-h">
+  <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-disc"/></svg><span>memory.cda · Media Player</span><button class="min" type="button" aria-expanded="true" aria-label="Minimise window"></button></div>
+  <div class="body player">
+    <h2 id="mem-h">Memory</h2>
+    <p class="lead">One blue summer burned to disc, still spinning long after the drive is gone.</p>
+    <div class="row" style="grid-template-columns:1fr">
+      <button class="shot" type="button"><img src="img/falling.jpg" width="1800" height="1023" loading="lazy" alt="A boy in a dark uniform falling backward, blue ribbons trailing, against a white and black diagonal"></button>
+    </div>
+    <div class="row" style="grid-template-columns:1.0308fr 1.7778fr;margin-top:12px">
+      <button class="shot" type="button"><img src="img/memory-disc.jpg" width="736" height="714" loading="lazy" alt="A blue CD collage with headphones, a media player window and a close-up of a blue eye"></button>
+      <button class="shot" type="button"><img src="img/memory-screen.jpg" width="736" height="414" loading="lazy" alt="A blue game menu screen with a profile drawn in silhouette"></button>
+    </div>
+    <div class="np"><div><b>Now playing</b><small>track 04 · the shore, 4 a.m.</small></div><div class="track" aria-hidden="true"><i></i></div><time>2:47 / 4:17</time></div>
+  </div>
+  <div class="status dark-status"><span>3 objects</span><span>disc in drive D:</span></div>
+</section>
+
+</div>
+
+<style>
+.shore{min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(28px,5vw,64px)}
+.shore .dlg .body p{font-size:18px;font-weight:700}
+.shore .dlg .body p+p{font-weight:400;font-size:16px;color:var(--soft)}
+footer{position:relative;z-index:3;background:var(--night);color:#c9d4ff;font-size:14px;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+footer b{color:#fff}
+</style>
+<section class="shore" id="shore" aria-labelledby="shore-h">
+  <div class="win dlg">
+    <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span id="shore-h">Shut down</span></div>
+    <div class="body">
+      <p>It is now safe to turn off your computer.</p>
+      <p>Or stay a little longer. The tide doesn’t log out.</p>
+      <div class="btns"><a class="btn pri" href="#top">Back to the shore</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span><b>still online.</b> A small blue corner of the internet.</span><span>Images from a personal collection; each artwork belongs to its creator.</span></footer>
+
+<style>
+.task{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:stretch;height:calc(48px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(180deg,#3f78ff 0,#1c4ee0 8%,#1642cc 55%,#0f2fa8 100%);border-top:1px solid #6d9bff}
+.start{flex:none;display:flex;align-items:center;gap:8px;padding:0 22px 0 14px;border-radius:0 16px 16px 0;background:linear-gradient(180deg,#6fb0ff 0,#2a6af0 45%,#1446c0 100%);color:#fff;font:italic 900 19px Lato,sans-serif;text-decoration:none;text-shadow:1px 1px 0 #061060;box-shadow:inset -2px 0 0 rgba(255,255,255,.25)}
+.start svg{width:20px;height:20px}
+.task nav{flex:1;display:flex;gap:6px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+.task nav::-webkit-scrollbar{display:none}
+.task a{color:#fff}
+.task nav a{flex:none;display:flex;align-items:center;gap:7px;padding:0 12px;min-height:36px;border-radius:4px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);font-size:15px;font-weight:700;text-decoration:none}
+.task nav a:hover{background:rgba(255,255,255,.22)}
+.task nav a.on{background:rgba(3,10,70,.5);box-shadow:inset 1px 1px 3px rgba(0,0,0,.5)}
+.task nav svg{width:16px;height:16px}
+.tray{flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:linear-gradient(180deg,#1e9bf0,#0f7ad8);border-left:1px solid #0a5cb0;color:#fff;font-size:14px;white-space:nowrap}
+.tray .net{width:18px;height:18px;color:#bcd6ff;transition:color .4s}
+.online .tray .net{color:var(--cyan)}
+.swap{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(3,10,70,.35);color:#fff;font:700 15px Lato,sans-serif;cursor:pointer;white-space:nowrap}
+.swap:hover{background:rgba(3,10,70,.6)}
+.swap:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.swap svg{width:18px;height:18px}
+@media (max-width:600px){.start span{display:none}.start{padding:0 14px 0 12px}.tray{padding:0 10px}}
+@media (max-width:600px){.swap .lbl{display:none}.swap{padding:0 10px}}
+@media (max-width:420px){.tray .net{display:none}}
+</style>
+<div class="task">
+  <a class="start" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-wave"/></svg><span>start</span></a>
+  <nav aria-label="Sections">
+    <a href="#wires" data-s="wires"><svg aria-hidden="true"><use href="#i-pole"/></svg>wires</a>
+    <a href="#upstairs" data-s="upstairs"><svg aria-hidden="true"><use href="#i-stairs"/></svg>upstairs</a>
+    <a href="#inbox" data-s="inbox"><svg aria-hidden="true"><use href="#i-mail"/></svg>inbox</a>
+    <a href="#error" data-s="error"><svg aria-hidden="true"><use href="#i-err"/></svg>error</a>
+    <a href="#night" data-s="night"><svg aria-hidden="true"><use href="#i-moon"/></svg>night</a>
+    <a href="#memory" data-s="memory"><svg aria-hidden="true"><use href="#i-disc"/></svg>memory</a>
+  </nav>
+  <div class="tray"><button class="swap" id="swap" type="button" title="Switch background" aria-label="Switch background, now sea"><svg aria-hidden="true"><use id="swap-i" href="#i-wave"/></svg><span class="lbl">background:&nbsp;</span><span id="swap-t">sea</span></button><svg class="net" aria-hidden="true"><use href="#i-net"/></svg><span id="clock"></span></div>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:16px max(16px,3vw) 20px;background:rgba(4,8,50,.94)}
+.lb[hidden]{display:none}
+.lb figure{margin:0;min-height:0;display:grid;place-items:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid #5d78d8;background:#000}
+.lb .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:10px;align-items:center;color:#dfe6ff;font-size:15px}
+.lb .ctl p{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lb .n{font:20px VT323,ui-monospace,monospace;color:var(--cyan);white-space:nowrap}
+.lb button{width:44px;height:44px;border:2px solid #fff;border-radius:4px;background:linear-gradient(#4f8cff,#1f55e8);color:#fff;font:900 20px/1 Lato,sans-serif;cursor:pointer}
+@media (max-width:600px){.lb .ctl{grid-template-columns:auto auto minmax(0,1fr) auto}.lb .ctl p{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <figure><img id="lb-img" alt=""></figure>
+  <div class="ctl"><span class="n" id="lb-n"></span><p id="lb-cap"></p><button id="lb-p" type="button" aria-label="Previous image">‹</button><button id="lb-nx" type="button" aria-label="Next image">›</button><button id="lb-x" type="button" aria-label="Close viewer">×</button></div>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clock = $('#clock');
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  tick(); setInterval(tick, 20000);
+
+  const steps = [
+    ['Dialing attempt 1 of 5…', 16],
+    ['Dialing attempt 2 of 5…', 34],
+    ['Verifying username and password…', 58],
+    ['Registering your computer on the shore…', 82],
+    ['Connected at 56.6 Kbps. Welcome back.', 100]
+  ];
+  const status = $('#dial-status'), meter = $('#dial-bar');
+  let dialTimer = null;
+  const show = i => {
+    status.textContent = steps[i][0];
+    meter.style.width = steps[i][1] + '%';
+    document.body.classList.toggle('online', i === steps.length - 1);
+  };
+  const dial = () => {
+    clearTimeout(dialTimer);
+    if (reduce) { show(steps.length - 1); return; }
+    let i = 0;
+    const next = () => { show(i); if (i < steps.length - 1) { i++; dialTimer = setTimeout(next, 950); } };
+    next();
+  };
+  $('#redial').addEventListener('click', dial);
+  dial();
+
+  const tint = $('.tint'), shore = $('#shore');
+  let raf = 0;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const paint = () => {
+    raf = 0;
+    const vh = innerHeight;
+    const inn = clamp((scrollY - vh * .3) / (vh * .5));
+    const out = clamp((vh * .85 - shore.getBoundingClientRect().top) / (vh * .6));
+    tint.style.opacity = (inn * (1 - out)).toFixed(3);
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+
+  const swap = $('#swap'), swapT = $('#swap-t'), swapI = $('#swap-i'), sea = $('.bg'), rainBg = $('.bg2');
+  const setBg = wet => {
+    document.body.classList.toggle('rain', wet);
+    swapT.textContent = wet ? 'rain' : 'sea';
+    swapI.setAttribute('href', wet ? '#i-rain' : '#i-wave');
+    swap.setAttribute('aria-label', 'Switch background, now ' + (wet ? 'rain' : 'sea'));
+    sea.setAttribute('aria-hidden', String(wet));
+    rainBg.setAttribute('aria-hidden', String(!wet));
+    try { localStorage.setItem('still-online-bg', wet ? 'rain' : 'sea'); } catch (e) {}
+  };
+  let saved = false;
+  try { saved = localStorage.getItem('still-online-bg') === 'rain'; } catch (e) {}
+  setBg(saved);
+  swap.addEventListener('click', () => setBg(!document.body.classList.contains('rain')));
+
+  const setWin = (btn, open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Minimise window' : 'Restore window');
+    btn.closest('.win').classList.toggle('shut', !open);
+  };
+  $$('.min').forEach(b => b.addEventListener('click', () => setWin(b, b.getAttribute('aria-expanded') !== 'true')));
+
+  const links = $$('.task nav a');
+  links.forEach(a => a.addEventListener('click', () => {
+    const w = document.getElementById(a.dataset.s);
+    const b = w && w.querySelector('.min');
+    if (b && b.getAttribute('aria-expanded') === 'false') setWin(b, true);
+  }));
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('.desk .win, .hero, .shore').forEach(s => spy.observe(s));
+
+  const shots = $$('.shot');
+  const lb = $('#lb'), lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbN = $('#lb-n');
+  let cur = 0, back = null;
+  const open = i => {
+    cur = (i + shots.length) % shots.length;
+    const im = shots[cur].querySelector('img');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = im.alt;
+    lbN.textContent = (cur + 1) + ' / ' + shots.length;
+    if (lb.hidden) {
+      back = document.activeElement;
+      lb.hidden = false;
+      document.documentElement.classList.add('lock');
+      $('#lb-x').focus();
+    }
+  };
+  const close = () => {
+    lb.hidden = true;
+    document.documentElement.classList.remove('lock');
+    if (back) back.focus();
+  };
+  shots.forEach((b, i) => b.addEventListener('click', () => open(i)));
+  $('#lb-x').addEventListener('click', close);
+  $('#lb-p').addEventListener('click', () => open(cur - 1));
+  $('#lb-nx').addEventListener('click', () => open(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+  addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') open(cur - 1);
+    else if (e.key === 'ArrowRight') open(cur + 1);
+  });
+}
+</script>
+</body>
+</html>
